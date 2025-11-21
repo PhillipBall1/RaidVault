@@ -1,0 +1,74 @@
+###############################
+# Build results
+###############################
+bin/
+obj/
+[Bb]uild/
+[Bb]uilds/
+artifacts/
+
+# Roslyn cache
+*.ide/
+
+###############################
+# Visual Studio cache/files
+###############################
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+###############################
+# Auto-generated
+###############################
+*.Generated.cs
+*.g.cs
+*.g.i.cs
+
+###############################
+# Windows / OS junk
+###############################
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+###############################
+# Logs
+###############################
+*.log
+
+###############################
+# NuGet
+###############################
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+*.NuGet.config
+
+###############################
+# ReSharper / Rider
+###############################
+_ReSharper*/
+*.DotSettings.user
+.idea/
+
+###############################
+# Publish output
+###############################
+publish/
+*.Publish.xml
+
+###############################
+# Other
+###############################
+*.dbmdl
+*.cache
+*.tmp
+*.pfx
+*.publishsettings
+.env

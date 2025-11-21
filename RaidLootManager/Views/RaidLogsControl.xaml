@@ -1,0 +1,79 @@
+﻿<UserControl x:Class="RaidLootManager.Views.RaidLogsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:oxy="clr-namespace:OxyPlot.Wpf;assembly=OxyPlot.Wpf"
+             xmlns:conv="clr-namespace:RaidLootManager.Converters">
+
+    <UserControl.Resources>
+        <conv:ClassPastelBackgroundConverter x:Key="PastelConverter"/>
+        <conv:OxyDateToDateTimeConverter x:Key="DateConverter"/>
+    </UserControl.Resources>
+
+    <Grid Margin="16" VerticalAlignment="Stretch">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Boss dropdown -->
+        <ComboBox Grid.Row="0" Grid.Column="0"
+                  ItemsSource="{Binding Player.BossGroups,
+                                RelativeSource={RelativeSource AncestorType=UserControl}}"
+                  SelectedItem="{Binding SelectedBoss,
+                                 RelativeSource={RelativeSource AncestorType=UserControl}}"
+                  DisplayMemberPath="Encounter"
+                  Background="{Binding PlayerClass, Converter={StaticResource PastelConverter}}"
+                  BorderBrush="#999999"
+                  BorderThickness="1"
+                  FontSize="14"
+                  Foreground="#666666"
+                  FontWeight="Bold"
+                  Margin="0,0,10,12"
+                  Height="36"/>
+        
+        <!-- Chart Panel -->
+        <Border Grid.Row="1" Grid.ColumnSpan="2"
+                Background="{StaticResource BackgroundBrush}"
+                CornerRadius="12"
+                Padding="12"
+                BorderThickness="1"
+                BorderBrush="{StaticResource BorderBrush}">
+            <Border.Effect>
+                <DropShadowEffect Color="#888"
+                                  ShadowDepth="4"
+                                  BlurRadius="8"
+                                  Opacity="0.2"/>
+            </Border.Effect>
+            <oxy:PlotView Model="{Binding SelectedBoss.PlotModel,
+                      RelativeSource={RelativeSource AncestorType=UserControl}}"
+              VerticalAlignment="Stretch"
+              HorizontalAlignment="Stretch">
+                <oxy:PlotView.DefaultTrackerTemplate>
+                    <ControlTemplate TargetType="ContentControl">
+                        <Border Background="{StaticResource BackgroundBrush}"
+                                CornerRadius="8"
+                                Padding="8"
+                                BorderBrush="{StaticResource BorderBrush}"
+                                BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Series.Title}"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource TextBrush}"/>
+                                <TextBlock Text="{Binding DataPoint.X,
+                                      Converter={StaticResource DateConverter}}"
+                               Foreground="{StaticResource TextBrush}"/>
+                                <TextBlock Text="{Binding DataPoint.Y,
+                                      StringFormat='Value: {0:N0}'}"
+                               Foreground="{StaticResource TextBrush}"/>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </oxy:PlotView.DefaultTrackerTemplate>
+            </oxy:PlotView>
+        </Border>
+    </Grid>
+</UserControl>

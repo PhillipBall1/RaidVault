@@ -1,0 +1,311 @@
+﻿<UserControl x:Class="RaidLootManager.Views.UserInputControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="750" Width="700"
+             Background="{StaticResource BackgroundBrush}">
+    <UserControl.Resources>
+        <Style TargetType="ToolTip">
+            <Setter Property="MaxWidth" Value="400"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock 
+                        Text="{Binding}" 
+                        TextWrapping="Wrap" />
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Padding="24"
+            CornerRadius="10"
+            Background="{StaticResource BackgroundBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1">
+        <StackPanel>
+
+            <!-- Title -->
+            <TextBlock Text="Enter Raid Information"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource TextBrush}"
+                       HorizontalAlignment="Center"
+                       Margin="0 0 0 16"/>
+
+            <!-- Guild & Realm -->
+            <TextBlock Text="Guild Info"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource SubTextBrush}"
+                       Margin="0 12 0 6"/>
+            <Grid Margin="0 0 0 8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Guild-Realm *:"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{StaticResource SubTextBrush}"/>
+                <TextBox x:Name="GuildNameTextBox"
+                         Grid.Column="1"
+                         Padding="8"
+                         Background="{StaticResource CardBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Foreground="{StaticResource TextBrush}"
+                         FontSize="14"
+                         Margin="8 0 0 0">
+                    <TextBox.ToolTip>
+                        <ToolTip Content="e.g. Ragebait-Galakras | Very important to format like 'GUILDNAME-SERVER'. If the guild has spaces, then 
+                                 it would look like 'GUILD NAME-SERVER'"/>
+                    </TextBox.ToolTip>
+                </TextBox>
+            </Grid>
+
+            <!-- Guild Ranks -->
+            <Grid Margin="0 0 0 8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Guild Core Ranks *:"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{StaticResource SubTextBrush}"/>
+                <TextBox x:Name="GuildRanksTextBox"
+                         Grid.Column="1"
+                         Padding="8"
+                         Background="{StaticResource CardBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Foreground="{StaticResource TextBrush}"
+                         FontSize="14"
+                         Margin="8 0 0 0">
+                    <TextBox.ToolTip>
+                        <ToolTip Content="e.g. 0, 1, 3 | These numbers represent the ranks in your guild. 
+                                 For example a guild with a guild master role (0) then an officer role (1)
+                                 then an officer alt role (2) then a core raider role (3) would want to ignore that officer alt
+                                 role so that your raid fills with players that are actually rostered"/>
+                    </TextBox.ToolTip>
+                </TextBox>
+            </Grid>
+
+            <!-- WCL Guild ID -->
+            <Grid Margin="0 0 0 8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="WCL Guild ID:"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{StaticResource SubTextBrush}"/>
+                <TextBox x:Name="WCLGuildID"
+                         Grid.Column="1"
+                         Padding="8"
+                         Background="{StaticResource CardBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Foreground="{StaticResource TextBrush}"
+                         FontSize="14"
+                         Margin="8 0 0 0">
+                    <TextBox.ToolTip>
+                        <ToolTip Content="e.g. 790782 | You can get this number from going to your Warcraft Logs Guild, then selecting reports. You
+                                 should see a url that looks like 'https://classic.warcraftlogs.com/guild/reports-list/798589' and the ID is at the end"/>
+                    </TextBox.ToolTip>
+                </TextBox>
+            </Grid>
+
+            <!-- WCL Report Tag -->
+            <Grid Margin="0 0 0 8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="WCL Report Tag:"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{StaticResource SubTextBrush}"/>
+                <TextBox x:Name="WCLReportTag"
+                         Grid.Column="1"
+                         Padding="8"
+                         Background="{StaticResource CardBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Foreground="{StaticResource TextBrush}"
+                         FontSize="14"
+                         Margin="8 0 0 0">
+                    <TextBox.ToolTip>
+                        <ToolTip Content="e.g. 'Core' | This is the tags applied to your reports. 
+                                 This allows for the application to only check reports of your main 
+                                 guild runs and not alt runs etc. You can set a report tag in WCL 
+                                 settings, then edit and change the desired reports tag to this tag."/>
+                    </TextBox.ToolTip>
+                </TextBox>
+            </Grid>
+
+            <TextBlock Text="Weights"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       Foreground="{StaticResource SubTextBrush}"
+                       Margin="0 12 0 6"/>
+            <Grid Margin="0 0 0 8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Performance *:"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{StaticResource SubTextBrush}"/>
+                <TextBox x:Name="PerformanceWeightText"
+                         Grid.Column="1"
+                         Padding="8"
+                         Background="{StaticResource CardBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Foreground="{StaticResource TextBrush}"
+                         FontSize="14"
+                         Margin="8 0 0 0">
+                    <TextBox.ToolTip>
+                        <ToolTip Content="How impactful player damage is to loot decisions. This weight applies to the players average damage from all of their logs with kills and compares their average to the entire raid. Without logs, this weight will be 0. If the rank 1 Mage and rank 1 Warlock were on here and Mage as a class just does more damage, their prio will be higher here."/>
+                    </TextBox.ToolTip>
+                </TextBox>
+            </Grid>
+            <Grid Margin="0 0 0 8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Parse *:"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{StaticResource SubTextBrush}"/>
+                <TextBox x:Name="ParseWeightText"
+                         Grid.Column="1"
+                         Padding="8"
+                         Background="{StaticResource CardBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Foreground="{StaticResource TextBrush}"
+                         FontSize="14"
+                         Margin="8 0 0 0">
+                    <TextBox.ToolTip>
+                        <ToolTip Content="How impactful a player's parse average is to loot decisions. This weight grabs the player's WCL parse average for heroic kills. If this weight is 100 with a player parse average of 80, then their score for this would be 0.8"/>
+                    </TextBox.ToolTip>
+                </TextBox>
+            </Grid>
+            <Grid Margin="0 0 0 8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Attendance *:"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{StaticResource SubTextBrush}"/>
+                <TextBox x:Name="AttendanceWeightText"
+                         Grid.Column="1"
+                         Padding="8"
+                         Background="{StaticResource CardBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Foreground="{StaticResource TextBrush}"
+                         FontSize="14"
+                         Margin="8 0 0 0">
+                    <TextBox.ToolTip>
+                        <ToolTip Content="How imapctful a player's attendance is to loot decisions. This weight grabs information from logs to see where a player missed a raid. If this weight is 100 and the player's attendance is 100%, then the weight would be 1. Whereas a player with 75% attendance would get a 0.75"/>
+                    </TextBox.ToolTip>
+                </TextBox>
+            </Grid>
+            <Grid Margin="0 0 0 8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Item Level *:"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{StaticResource SubTextBrush}"/>
+                <TextBox x:Name="ItemLevelWeightText"
+                         Grid.Column="1"
+                         Padding="8"
+                         Background="{StaticResource CardBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Foreground="{StaticResource TextBrush}"
+                         FontSize="14"
+                         Margin="8 0 0 0">
+                    <TextBox.ToolTip>
+                        <ToolTip Content="How impactful the item level increase is to loot decisions. This weight takes the desired item's item level and compares it to the player's current item's item level, then subtracts the difference and produces a tier score by a 7 item level margin. If this weight is 100, then the desired item's level is 509 and the player's item's level is 495, then the tier difference is 2 and the weight is 2"/>
+                    </TextBox.ToolTip>
+                </TextBox>
+            </Grid>
+            <Grid Margin="0 0 0 8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Distribution *:"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{StaticResource SubTextBrush}"/>
+                <TextBox x:Name="DistributionWeightText"
+                         Grid.Column="1"
+                         Padding="8"
+                         Background="{StaticResource CardBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Foreground="{StaticResource TextBrush}"
+                         FontSize="14"
+                         Margin="8 0 0 0">
+                    <TextBox.ToolTip>
+                        <ToolTip Content="How impactful the player's position on other items is to loot decisions. This weight checks the prio that this player has on every other item and deduces their prio score. If a player has first prio on multiple items, this score will be higher and the deduction is greater."/>
+                    </TextBox.ToolTip>
+                </TextBox>
+            </Grid>
+            <Grid Margin="0 0 0 8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="BiS Count *:"
+                           VerticalAlignment="Center"
+                           FontSize="14"
+                           Foreground="{StaticResource SubTextBrush}"/>
+                <TextBox x:Name="BiSCountWeight"
+                         Grid.Column="1"
+                         Padding="8"
+                         Background="{StaticResource CardBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Foreground="{StaticResource TextBrush}"
+                         FontSize="14"
+                         Margin="8 0 0 0">
+                    <TextBox.ToolTip>
+                        <ToolTip Content="How impactful the amount of BiS items the player already has is to loot decisions. 
+                                 This weight is a counter weight to the Distribution weight as when a player recieves one of their 
+                                 BiS items, that score will lower and this score will increase. This is another weight to try to keep 
+                                 loot spread evenly, if that's the goal."/>
+                    </TextBox.ToolTip>
+                </TextBox>
+            </Grid>
+
+            <!-- Action Button -->
+            <Button Content="Load Raid Gear"
+                    Width="180"
+                    Height="40"
+                    Margin="0 8 0 0"
+                    HorizontalAlignment="Center"
+                    Background="#4A90E2"
+                    Foreground="{StaticResource TextBrush}"
+                    FontWeight="Bold"
+                    BorderThickness="0"
+                    Click="LoadRaidGearButton_Click"/>
+        </StackPanel>
+    </Border>
+</UserControl>
